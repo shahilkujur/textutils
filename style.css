@@ -1,0 +1,370 @@
+
+/* ==========================================
+   TEXTUTILS - SMART TEXT EDITOR
+   Modern, Responsive CSS
+   ========================================== */
+
+
+/* 1. CSS VARIABLES */
+
+:root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #635bff;
+    --primary-hover: #5046e5;
+    --border: #e2e8f0;
+    --input: #f8fafc;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+
+/* 2. DARK MODE */
+
+body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --input: #0f172a;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* 3. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/* 4. NAVIGATION BAR */
+
+nav {
+    background: var(--card);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+.theme-btn {
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* 5. BUTTON GENERAL STYLING */
+
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s ease;
+}
+
+
+/* 6. MAIN CONTAINER */
+
+.container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+
+/* 7. HERO SECTION */
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* 8. TEXT EDITOR */
+
+.editor {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.editor h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+textarea {
+    width: 100%;
+    height: 260px;
+    resize: vertical;
+    padding: 18px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.12);
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: var(--muted);
+}
+
+
+/* 9. TOOLBAR */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 20px;
+}
+
+.tool-btn {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.tool-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(99, 91, 255, 0.2);
+}
+
+.secondary {
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.secondary:hover,
+.theme-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+
+/* 10. NOTIFICATION MESSAGE */
+
+#message {
+    min-height: 22px;
+    margin-top: 15px;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* 11. STATISTICS CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background: var(--card);
+    padding: 22px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card h3 {
+    color: var(--primary);
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* 12. FIND AND REPLACE */
+
+.extra-tools {
+    margin-top: 25px;
+    background: var(--card);
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.extra-tools h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.find-replace {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+input {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.1);
+}
+
+
+/* 13. FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 45px;
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* 14. RESPONSIVE DESIGN - TABLETS */
+
+@media (max-width: 768px) {
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .editor,
+    .extra-tools {
+        padding: 20px;
+    }
+}
+
+
+/* 15. RESPONSIVE DESIGN - MOBILE */
+
+@media (max-width: 480px) {
+
+    nav {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 24px;
+    }
+
+    .toolbar button {
+        flex: 1 1 100%;
+    }
+
+    .find-replace {
+        flex-direction: column;
+    }
+
+    .find-replace input,
+    .find-replace button {
+        width: 100%;
+    }
+
+}

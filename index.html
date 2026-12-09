@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TextUtils - Smart Text Editor</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">TextUtils.</div>
+        <button class="theme-btn" onclick="toggleTheme()">
+            🌙 Toggle Theme
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>TextUtils - Your Smart Text Editor</h1>
+            <p>Manipulate, analyze and transform your text with ease.</p>
+        </section>
+
+        <!-- Text Editor -->
+        <section class="editor">
+
+            <h2>Enter Your Text Below</h2>
+
+            <textarea
+                id="textInput"
+                placeholder="Enter or paste your text here..."
+                oninput="updateStats()"
+                aria-label="Text editor"
+            ></textarea>
+
+            <!-- Text Manipulation Buttons -->
+            <div class="toolbar">
+
+                <button class="tool-btn" onclick="convertCase('upper')">
+                    UPPERCASE
+                </button>
+
+                <button class="tool-btn" onclick="convertCase('lower')">
+                    lowercase
+                </button>
+
+                <button class="tool-btn" onclick="convertCase('title')">
+                    Title Case
+                </button>
+
+                <button class="tool-btn" onclick="convertCase('sentence')">
+                    Sentence Case
+                </button>
+
+                <button class="tool-btn" onclick="removeSpaces()">
+                    Remove Extra Spaces
+                </button>
+
+                <button class="tool-btn" onclick="removeDuplicates()">
+                    Remove Duplicate Lines
+                </button>
+
+                <button class="tool-btn" onclick="reverseText()">
+                    Reverse Text
+                </button>
+
+                <button class="secondary" onclick="copyText()">
+                    📋 Copy Text
+                </button>
+
+                <button class="secondary" onclick="downloadText()">
+                    ⬇ Download
+                </button>
+
+                <button class="secondary" onclick="clearText()">
+                    🗑 Clear
+                </button>
+
+            </div>
+
+            <p id="message" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3 id="words">0</h3>
+                <p>Words</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="characters">0</h3>
+                <p>Characters</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="sentences">0</h3>
+                <p>Sentences</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="readingTime">0 min</h3>
+                <p>Reading Time</p>
+            </div>
+
+        </section>
+
+        <!-- Find and Replace -->
+        <section class="extra-tools">
+
+            <h2>Find & Replace</h2>
+
+            <div class="find-replace">
+
+                <input
+                    type="text"
+                    id="findText"
+                    placeholder="Find something..."
+                >
+
+                <input
+                    type="text"
+                    id="replaceText"
+                    placeholder="Replace with..."
+                >
+
+                <button class="tool-btn" onclick="findReplace()">
+                    Replace All
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 TextUtils | Made for smarter text manipulation.</p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        const textInput = document.getElementById("textInput");
+
+        function getText() {
+            return textInput.value;
+        }
+
+        function setText(text) {
+            textInput.value = text;
+            updateStats();
+        }
+
+        function showMessage(message) {
+            document.getElementById("message").textContent = message;
+        }
+
+        // Live Statistics
+        function updateStats() {
+
+            const text = getText();
+
+            const words = text.trim()
+                ? text.trim().split(/\s+/).length
+                : 0;
+
+            const sentences = text.trim()
+                ? (text.match(/[.!?]+(?=\s|$)/g) || []).length
+                : 0;
+
+            document.getElementById("words").textContent = words;
+
+            document.getElementById("characters").textContent =
+                text.length;
+
+            document.getElementById("sentences").textContent =
+                sentences;
+
+            const minutes = words === 0
+                ? 0
+                : Math.ceil(words / 200);
+
+            document.getElementById("readingTime").textContent =
+                minutes + " min";
+        }
+
+        // Case Conversion
+        function convertCase(type) {
+
+            let text = getText();
+
+            if (type === "upper") {
+                text = text.toUpperCase();
+            }
+
+            else if (type === "lower") {
+                text = text.toLowerCase();
+            }
+
+            else if (type === "title") {
+                text = text.toLowerCase().replace(
+                    /\b[a-z]/g,
+                    char => char.toUpperCase()
+                );
+            }
+
+            else if (type === "sentence") {
+                text = text.toLowerCase().replace(
+                    /(^\s*|[.!?]\s+)([a-z])/g,
+                    (match, prefix, char) =>
+                        prefix + char.toUpperCase()
+                );
+            }
+
+            setText(text);
+            showMessage("Text converted successfully!");
+        }
+
+        // Remove Extra Spaces
+        function removeSpaces() {
+
+            const text = getText()
+                .split("\n")
+                .map(line => line.trim().replace(/\s+/g, " "))
+                .join("\n")
+                .trim();
+
+            setText(text);
+            showMessage("Extra spaces removed!");
+        }
+
+        // Remove Duplicate Lines
+        function removeDuplicates() {
+
+            const lines = getText().split("\n");
+
+            const uniqueLines = [...new Set(lines)];
+
+            setText(uniqueLines.join("\n"));
+
+            showMessage("Duplicate lines removed!");
+        }
+
+        // Reverse Text
+        function reverseText() {
+
+            const text = Array.from(getText())
+                .reverse()
+                .join("");
+
+            setText(text);
+
+            showMessage("Text reversed!");
+        }
+
+        // Copy Text
+        async function copyText() {
+
+            try {
+
+                await navigator.clipboard.writeText(getText());
+
+                showMessage("Text copied to clipboard!");
+
+            } catch (error) {
+
+                showMessage(
+                    "Clipboard access failed. Try HTTPS or localhost."
+                );
+
+            }
+        }
+
+        // Clear Text
+        function clearText() {
+
+            setText("");
+
+            showMessage("Text cleared!");
+        }
+
+        // Download Text
+        function downloadText() {
+
+            const blob = new Blob([getText()], {
+                type: "text/plain;charset=utf-8"
+            });
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "my-text.txt";
+
+            link.click();
+
+            URL.revokeObjectURL(url);
+
+            showMessage("Text file downloaded!");
+        }
+
+        // Find and Replace
+        function findReplace() {
+
+            const find = document.getElementById("findText").value;
+
+            const replace =
+                document.getElementById("replaceText").value;
+
+            if (!find) {
+
+                showMessage("Please enter text to find.");
+
+                return;
+            }
+
+            const escapedFind = find.replace(
+                /[.*+?^${}()|[\]\\]/g,
+                "\\$&"
+            );
+
+            const text = getText().replace(
+                new RegExp(escapedFind, "g"),
+                () => replace
+            );
+
+            setText(text);
+
+            showMessage("Replacement completed!");
+        }
+
+        // Dark / Light Mode
+        function toggleTheme() {
+
+            document.body.classList.toggle("dark");
+
+            const dark =
+                document.body.classList.contains("dark");
+
+            localStorage.setItem(
+                "textutils-theme",
+                dark ? "dark" : "light"
+            );
+        }
+
+        // Restore Theme
+        if (localStorage.getItem("textutils-theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+
+        // Initialize Statistics
+        updateStats();
+
+    </script>
+
+</body>
+</html>
